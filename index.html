@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Erick ❤️ Valeria</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: Arial;
+  color: white;
+}
+
+img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 250px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px pink;
+}
+
+.corazon {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 40px;
+  color: red;
+  animation: latido 1s infinite;
+}
+
+@keyframes latido {
+  0%,100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.3); }
+}
+
+.texto {
+  position: absolute;
+  color: #ff4d6d;
+  animation: flotar 8s linear infinite;
+}
+
+@keyframes flotar {
+  from { transform: translateY(100vh); opacity: 0; }
+  to { transform: translateY(-10vh); opacity: 1; }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="corazon">❤️ Erick y Valeria ❤️</div>
+
+<img src="foto.jpg">
+
+<script>
+const palabras = [
+"Valeria 💖",
+"Te amo",
+"Mi princesa",
+"Mi todo",
+"Erick ❤️ Valeria",
+"Siempre juntos",
+"Eres mi mundo"
+];
+
+function crearTexto() {
+  const span = document.createElement("span");
+  span.className = "texto";
+  span.innerText = palabras[Math.floor(Math.random() * palabras.length)];
+
+  span.style.left = Math.random() * window.innerWidth + "px";
+  span.style.fontSize = (14 + Math.random() * 10) + "px";
+
+  document.body.appendChild(span);
+
+  setTimeout(() => span.remove(), 8000);
+}
+
+setInterval(crearTexto, 400);
+</script>
+
+</body>
+</html>
